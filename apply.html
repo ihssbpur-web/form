@@ -788,6 +788,10 @@ function dmInit(){bsebDraw();if(location.hash==='#dummy')dmCls();try{var r=local
 </script>
 
 <section id="v-notices" class="view"><div class="pt"><h2>📢 Notices / सूचना पट्ट</h2><p>Important announcements from the school. / विद्यालय की महत्वपूर्ण सूचनाएँ।</p></div><div class="card"><div class="nlist" id="nall"></div></div></section>
+<section id="v-merit" class="view"><div class="pt"><h2>📋 Merit List — Class XI / मेधा सूची — कक्षा 11</h2><p>Choose the stream. Find your name with Application No. or name. / संकाय चुनें, आवेदन संख्या या नाम से अपना नाम खोजें।</p></div>
+<div class="card"><div class="mlst" id="mlst"><button type="button" data-ck="XI-Arts" onclick="mlLoad('XI-Arts')">Arts / कला</button><button type="button" data-ck="XI-Science" onclick="mlLoad('XI-Science')">Science / विज्ञान</button><button type="button" data-ck="XI-Commerce" onclick="mlLoad('XI-Commerce')">Commerce / वाणिज्य</button></div>
+<div class="g" style="margin-top:10px"><div><label for="mlq">Search / खोजें (Application No. or name)</label><input id="mlq" maxlength="60" placeholder="IHS/XI-S0001/2026" autocomplete="off" oninput="mlDraw()"></div></div>
+<div id="mlm" style="margin-top:10px" class="note">Select a stream above. / ऊपर संकाय चुनें।</div><div id="mlt"></div></div></section>
 <section id="v-status" class="view"><div class="pt"><h2>🔎 Know your Admission Status / नामांकन स्थिति जानें</h2><p>Enter your Application No. (or full name) and date of birth. / आवेदन संख्या (या पूरा नाम) और जन्म तिथि भरें।</p></div>
 <div class="card"><div class="rpby"><label><input type="radio" name="stby" value="no" checked onchange="stBy()"> Application No. + DOB</label><label><input type="radio" name="stby" value="name" onchange="stBy()"> Full Name + DOB</label></div>
 <div class="g"><div><label for="stq" id="stql">Application No. / आवेदन संख्या</label><input id="stq" maxlength="60" placeholder="IHS/XI-S0001/2026" autocomplete="off"></div><div><label for="std">Date of Birth / जन्म तिथि</label><input id="std" type="date"></div></div>
@@ -809,6 +813,7 @@ function dmInit(){bsebDraw();if(location.hash==='#dummy')dmCls();try{var r=local
 <a class="tile" href="#apply"><div class="ic">📝</div><h3>Admission Form</h3><div class="hi">ऑनलाइन आवेदन फॉर्म</div><p>New applicants: fill the online form for Class IX or Class XI.</p><span class="go">Apply now →</span></a>
 <a class="tile t2" href="#print"><div class="ic">🖨️</div><h3>Print Application</h3><div class="hi">आवेदन दोबारा प्रिंट करें</div><p>Already submitted? Print with Application No. or full name and date of birth.</p><span class="go">Print →</span></a>
 <a class="tile t3" href="#status"><div class="ic">🔎</div><h3>Application Status</h3><div class="hi">आवेदन की स्थिति देखें</div><p>See whether your application is pending, selected or admitted.</p><span class="go">Check status →</span></a>
+<a class="tile" href="#merit"><div class="ic">📋</div><h3>Merit List — Class XI</h3><div class="hi">मेधा सूची — कक्षा 11 (कला, विज्ञान, वाणिज्य)</div><p>See the Arts, Science and Commerce merit list and check if you are Selected or Waiting.</p><span class="go">See merit list →</span></a>
 </div>
 <div class="card"><h2>How to apply / आवेदन कैसे करें</h2><ol class="admp">
 <li><b>Keep ready / तैयार रखें:</b> passport-size photo, student signature on white paper, previous marksheet/admit card, Aadhaar, mobile number. Bank details are optional. / पासपोर्ट साइज़ फोटो, सफ़ेद कागज़ पर हस्ताक्षर, पिछला अंकपत्र/प्रवेश पत्र, आधार, मोबाइल नंबर।</li>
@@ -889,7 +894,7 @@ function dmInit(){bsebDraw();if(location.hash==='#dummy')dmCls();try{var r=local
 </main>
 <footer class="ft np"><div class="in">
 <div><div class="ur">اسلامیہ <span class="ltr" dir="ltr">(+2)</span> ہائی اسکول</div><h4>Islamia (+2) High School</h4>Simri Bakhtiyarpur, Saharsa (Bihar) - 852127<div id="fcon"></div></div>
-<div><h4>Admission / नामांकन</h4><a href="#apply">Admission Form / Apply Now</a><a href="#print">Print your application</a><a href="#status">Know your admission status</a></div>
+<div><h4>Admission / नामांकन</h4><a href="#apply">Admission Form / Apply Now</a><a href="#print">Print your application</a><a href="#status">Know your admission status</a><a href="#merit">Merit list — Class XI</a></div>
 <div><h4>Information / जानकारी</h4><a href="#results">Results / परिणाम</a><a href="#dummy" class="bwin hide"><span class="bwl">BSEB Dummy Admit Card</span></a><a href="#notices">Notices / सूचना</a><a href="#home">How to apply</a><a href="#contact">Contact / संपर्क</a></div>
 </div><div class="cp">© <span id="fyr"></span> Islamia (+2) High School, Simri Bakhtiyarpur · Online Admission Portal</div></footer>
 <script>
@@ -1173,11 +1178,11 @@ function renderSite(){var a=admState(),se=curSession(),N=noticeList();
  var c=(ph?'<a href="tel:'+esc(ph.replace(/[^\d+]/g,''))+'">☎ '+esc(ph)+'</a>':'')+(em?'<a href="mailto:'+esc(em)+'">✉ '+esc(em)+'</a>':'');
  $('cphone').innerHTML=c?'<b>Phone &amp; Email / फ़ोन व ईमेल</b><br>'+c.replace(/<a /g,'<a class="more" style="display:block;margin:2px 0" '):'';
  $('fcon').innerHTML=c;if($('tbc'))$('tbc').innerHTML=c+'<span>Session '+esc(se)+'</span>';$('fyr').textContent=new Date().getFullYear()}
-function route(){var h=(location.hash||'#home').slice(1),v=h;if(['home','admission','apply','print','status','results','notices','contact','holidays','dummy'].indexOf(h)<0)v='home';if(v==='holidays')holDraw();if(v==='dummy'||v==='home'){try{dmInit()}catch(e){}}if(v==='results')rsLoad();
+function route(){var h=(location.hash||'#home').slice(1),v=h;if(['home','admission','apply','print','status','merit','results','notices','contact','holidays','dummy'].indexOf(h)<0)v='home';if(v==='holidays')holDraw();if(v==='dummy'||v==='home'){try{dmInit()}catch(e){}}if(v==='results')rsLoad();if(v==='merit'&&!ML.ck)mlLoad('XI-Science');
  if(v==='apply'&&SUBMITTED){location.reload();return}
  $('done').classList.add('hide');var tv=v==='contact'?'home':v;
  document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+tv)});
- document.querySelectorAll('.nav a[data-v]').forEach(function(a){a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='admission'&&['apply','print','status'].indexOf(v)>=0))});
+ document.querySelectorAll('.nav a[data-v]').forEach(function(a){a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='admission'&&['apply','print','status','merit'].indexOf(v)>=0))});
  if(v==='contact')setTimeout(function(){$('contact').scrollIntoView({behavior:'smooth'})},30);else window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 function goHome(e){if(e)e.preventDefault();if(location.hash==='#home')route();else location.hash='#home'}
@@ -1284,5 +1289,24 @@ window.addEventListener('resize',function(){if(window.innerWidth>900)close()});
  var started=false;function go(){if(started)return;started=true;var e=document.getElementById('mqt');if(e)x=e.parentNode.clientWidth;requestAnimationFrame(tick)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 </script>
+<script>
+/* v3.12 merit list (Class XI) */
+var ML={ck:'',rows:[],info:null};
+async function mlLoad(ck){ML.ck=ck;ML.rows=[];ML.info=null;document.querySelectorAll('#mlst button').forEach(function(b){b.classList.toggle('on',b.dataset.ck===ck)});
+ var m=$('mlm'),tb=$('mlt');tb.innerHTML='';
+ if(!SCRIPT_URL){m.textContent='Online service is not set up yet. Please contact the school office.';return}
+ m.textContent='Loading… / लोड हो रहा है…';
+ try{var r=await fetch(SCRIPT_URL+'?action=merit&ck='+encodeURIComponent(ck),{redirect:'follow'});var j=await r.json();if(!j.ok)throw new Error(j.error||'');
+  if(ML.ck!==ck)return;ML.rows=j.rows||[];ML.info=j.info;mlDraw()}
+ catch(e){m.innerHTML='<b style="color:#B91C1C">'+(/action|unknown|key/i.test(e&&e.message||'')?'Merit list service is being updated. Please try later. / सेवा अपडेट हो रही है।':'Could not load. Check internet and try again. / लोड नहीं हुआ, इंटरनेट जाँचें।')+'</b>'}}
+function mlDraw(){var m=$('mlm'),tb=$('mlt');if(!ML.ck)return;var st=ML.ck.split('-')[1];
+ if(!ML.rows.length){m.innerHTML='<b>Class XI '+esc(st)+':</b> merit list is not published yet. / मेधा सूची अभी प्रकाशित नहीं हुई है।';tb.innerHTML='';return}
+ var I=ML.info||{},q=String($('mlq').value||'').trim().toLowerCase(),sel=ML.rows.filter(function(x){return/select/i.test(x.result)}).length;
+ var k=function(v){return String(v||'').toUpperCase().replace(/\s+/g,'').replace(/\d+/g,function(n){return String(Number(n))})};
+ var l=q?ML.rows.filter(function(x){return k(x.appNo)===k(q)||String(x.name||'').toLowerCase().indexOf(q)>=0||String(x.appNo||'').toLowerCase().indexOf(q)>=0}):ML.rows;
+ m.innerHTML='<b>Class XI '+esc(st)+'</b>'+(I.session?' · Session '+esc(I.session):'')+(I.seats?' · Seats / सीट: <b>'+esc(I.seats)+'</b>':'')+' · Applicants: <b>'+ML.rows.length+'</b> · Selected: <b>'+sel+'</b>'+(I.at?' · Published / प्रकाशित: '+esc(String(I.at).slice(0,10).split('-').reverse().join('/')):'')+(I.rule?'<br><span style="font-size:12.5px">'+esc(I.rule)+'</span>':'');
+ tb.innerHTML=l.length?'<div class="mlw"><table class="mltb"><thead><tr><th>Rank</th><th>Application No.</th><th>Name / नाम</th><th>Father / पिता</th><th>Category</th><th>%</th><th>Result / परिणाम</th></tr></thead><tbody>'+l.map(function(x){var s=/select/i.test(x.result);return'<tr'+(q?' class="hit"':'')+'><td style="text-align:center"><b>'+esc(x.rank)+'</b></td><td>'+esc(x.appNo)+'</td><td><b>'+esc(String(x.name||'').toUpperCase())+'</b></td><td>'+esc(String(x.father||'').toUpperCase())+'</td><td>'+esc(x.category)+'</td><td style="text-align:center">'+esc(x.pct)+'</td><td><span class="stb '+(s?'Selected':'Waitlist')+'">'+(s?'Selected · चयनित':'Waiting · प्रतीक्षा')+'</span></td></tr>'}).join('')+'</tbody></table></div><p class="note" style="margin-top:8px">Selected students: come to school with documents for admission. Final admission is subject to verification. / चयनित छात्र दस्तावेज़ के साथ विद्यालय आएँ। अंतिम नामांकन सत्यापन के बाद।</p>':'<b style="color:#B91C1C">No match. Check the Application No. or name. / नहीं मिला।</b>'}
+</script>
+<style>.mlst{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.mlst button{border:1.5px solid #E7C964;background:#FFFCF3;color:#0F2A5C;font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer;font-size:14px}.mlst button.on{background:#0F2A5C;color:#fff;border-color:#0F2A5C}.mlw{overflow-x:auto;margin-top:10px}.mltb{width:100%;border-collapse:collapse;font-size:13.5px}.mltb th,.mltb td{border:1px solid #E2E8F0;padding:7px 8px;text-align:left}.mltb th{background:#0F2A5C;color:#fff;font-weight:700}.mltb tr:nth-child(even) td{background:#F8FAFC}.mltb tr.hit td{background:#FEF9C3}@media print{.mlst,#mlq{display:none}}</style>
 </body>
 </html>
